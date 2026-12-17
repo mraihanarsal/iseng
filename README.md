@@ -1,4 +1,6 @@
 # Iseng.com
+<img width="920" height="533" alt="image" src="https://github.com/user-attachments/assets/a7387f62-356a-4d73-9c6b-cea92c904673" />
+
 
 Deskripsi singkat mengenai fungsi aplikasi iseng.com
 ## Tech Stack
