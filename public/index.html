@@ -3,85 +3,190 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Form Registrasi - ISeng.com</title>
- <link rel="stylesheet" href="/index.css">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="Dashboard interaktif untuk mengelola pengguna Iseng.">
+  <title>Ringkasan — iseng.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/index.css">
 </head>
 <body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="iseng. beranda">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>iseng<span class="brand-dot">.</span></span>
+      </a>
 
-<div class="card">
-  <h2>Registrasi User Baru</h2>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <a class="nav-link active" href="#overview" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+          <span>Ringkasan</span>
+        </a>
+        <a class="nav-link" href="#activity">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20"/><circle cx="9.5" cy="7" r="3.5"/><path d="M21 20v-1.6a3.4 3.4 0 0 0-2.7-3.3M16 3.7a3.5 3.5 0 0 1 0 6.7"/></svg>
+          <span>Pengguna</span>
+          <span class="nav-count" id="navCount">0</span>
+        </a>
+        <a class="nav-link" href="#analytics">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 6-7"/></svg>
+          <span>Analitik</span>
+        </a>
+      </nav>
 
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <div class="note-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.6 9l5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9z"/></svg></div>
+          <p>Ruang kecil untuk ide-ide besar.</p>
+          <span>Terus eksplorasi ✦</span>
+        </div>
+        <div class="profile">
+          <div class="avatar avatar-profile">R</div>
+          <div class="profile-info"><strong>Raihan</strong><span>Admin workspace</span></div>
+          <button class="icon-button profile-menu" type="button" aria-label="Menu profil">···</button>
+        </div>
+      </div>
+    </aside>
 
-  <form id="userForm">
-    <div class="form-group">
-      <label for="name">Nama Lengkap</label>
-      <input type="text" id="name" placeholder="Contoh: Budi Santoso" required>
-    </div>
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menuToggle" type="button" aria-label="Buka navigasi">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="breadcrumb"><span>Workspace</span><span class="breadcrumb-slash">/</span><strong>Ringkasan</strong></div>
+        <div class="topbar-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button notification-button" type="button" aria-label="Notifikasi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <span class="notification-dot"></span>
+          </button>
+        </div>
+      </header>
 
-    <div class="form-group">
-      <label for="email">Email</label>
-      <input type="text" id="email" placeholder="Contoh: budi@gmail.com" required>
-    </div>
+      <div class="dashboard">
+        <section class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="live-dot"></span> DASHBOARD OVERVIEW</div>
+            <h1>Selamat datang, Raihan <span class="wave">✦</span></h1>
+            <p class="welcome-copy">Ini yang sedang terjadi di workspace kamu hari ini.</p>
+          </div>
+          <a class="primary-button add-user-link" href="#add-user">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Tambah pengguna
+          </a>
+        </section>
 
-    <div class="form-group">
-      <label for="age">Umur (Opsional)</label>
-      <input type="number" min="0" max="100" id="age" placeholder="Minimal 17 tahun">
-    </div>
+        <section class="metrics-grid" aria-label="Statistik ringkasan">
+          <article class="metric-card">
+            <div class="metric-top"><span>Total pengguna</span><span class="metric-icon icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 20v-1.6a3.4 3.4 0 0 0-3.4-3.4H6.4A3.4 3.4 0 0 0 3 18.4V20"/><circle cx="9.5" cy="7" r="3.5"/><path d="M21 20v-1.6a3.4 3.4 0 0 0-2.7-3.3M16 3.7a3.5 3.5 0 0 1 0 6.7"/></svg></span></div>
+            <div class="metric-value"><strong class="counter" data-value="2847">0</strong><span class="metric-trend trend-up">↗ 12,8%</span></div>
+            <span class="metric-foot">dibanding bulan lalu</span>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Pengguna aktif</span><span class="metric-icon icon-mint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.2 17 20 6.5"/><circle cx="12" cy="12" r="9"/></svg></span></div>
+            <div class="metric-value"><strong class="counter" data-value="1924">0</strong><span class="metric-trend trend-up">↗ 8,2%</span></div>
+            <span class="metric-foot">67,6% dari total pengguna</span>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Pengguna baru</span><span class="metric-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div>
+            <div class="metric-value"><strong class="counter" data-value="184">0</strong><span class="metric-trend trend-up">↗ 18,4%</span></div>
+            <span class="metric-foot">bergabung bulan ini</span>
+          </article>
+          <article class="metric-card">
+            <div class="metric-top"><span>Rata-rata usia</span><span class="metric-icon icon-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
+            <div class="metric-value"><strong class="counter" data-value="26">0</strong><span class="metric-unit">tahun</span></div>
+            <span class="metric-foot">dari profil yang terdaftar</span>
+          </article>
+        </section>
 
-    <button type="submit">Simpan</button>
-  </form>
+        <section class="charts-grid" id="analytics" aria-label="Analitik pengguna">
+          <article class="panel growth-panel">
+            <div class="panel-heading">
+              <div><h2>Pertumbuhan pengguna</h2><p>Perjalanan komunitasmu dari waktu ke waktu</p></div>
+              <div class="period-switch" role="group" aria-label="Periode grafik">
+                <button class="period-button active" type="button" data-period="week" aria-pressed="true">7 hari</button>
+                <button class="period-button" type="button" data-period="month" aria-pressed="false">30 hari</button>
+                <button class="period-button" type="button" data-period="year" aria-pressed="false">12 bln</button>
+              </div>
+            </div>
+            <div class="chart-summary"><strong id="chartTotal">+128</strong><span class="chart-summary-label">pengguna baru</span><span class="chart-change">↗ 14,6%</span><span class="chart-compare">dari periode sebelumnya</span></div>
+            <div class="line-chart-wrap">
+              <div class="y-axis-labels" aria-hidden="true"><span>200</span><span>150</span><span>100</span><span>50</span><span>0</span></div>
+              <svg class="line-chart" id="growthChart" viewBox="0 0 700 220" role="img" aria-label="Grafik pertumbuhan pengguna selama tujuh hari">
+                <defs>
+                  <linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#7165e8" stop-opacity=".2"/><stop offset="100%" stop-color="#7165e8" stop-opacity="0"/></linearGradient>
+                </defs>
+                <g class="chart-grid-lines">
+                  <line x1="0" y1="10" x2="700" y2="10"/><line x1="0" y1="55" x2="700" y2="55"/><line x1="0" y1="100" x2="700" y2="100"/><line x1="0" y1="145" x2="700" y2="145"/><line x1="0" y1="190" x2="700" y2="190"/>
+                </g>
+                <path id="chartArea" class="chart-area" d="M 0 147 C 60 136 61 119 117 126 S 179 110 233 116 S 292 85 350 96 S 406 78 467 88 S 526 50 583 64 S 641 44 700 32 L 700 190 L 0 190 Z"/>
+                <path id="chartLineSecondary" class="chart-line chart-line-secondary" d="M 0 161 C 60 150 61 144 117 150 S 179 137 233 142 S 292 115 350 127 S 406 111 467 117 S 526 91 583 98 S 641 79 700 76"/>
+                <path id="chartLine" class="chart-line" d="M 0 147 C 60 136 61 119 117 126 S 179 110 233 116 S 292 85 350 96 S 406 78 467 88 S 526 50 583 64 S 641 44 700 32"/>
+                <g class="chart-points" id="chartPoints"><circle cx="0" cy="147" r="4"/><circle cx="117" cy="126" r="4"/><circle cx="233" cy="116" r="4"/><circle cx="350" cy="96" r="4"/><circle cx="467" cy="88" r="4"/><circle cx="583" cy="64" r="4"/><circle cx="700" cy="32" r="5"/></g>
+              </svg>
+              <div class="x-axis-labels" id="chartLabels" aria-hidden="true"><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span></div>
+            </div>
+            <div class="chart-legend"><span><i class="legend-dot legend-purple"></i>Pengguna baru</span><span><i class="legend-dot legend-blue"></i>Pengguna aktif</span><span class="chart-sample-note">Data visual contoh</span></div>
+          </article>
 
-  <div id="responseBox" class="alert"></div>
-</div>
+          <article class="panel distribution-panel">
+            <div class="panel-heading"><div><h2>Komposisi pengguna</h2><p>Persebaran komunitas</p></div><button class="icon-button more-button" type="button" aria-label="Opsi komposisi">···</button></div>
+            <div class="donut-wrap">
+              <svg class="donut-chart" viewBox="0 0 180 180" role="img" aria-label="Grafik donat komposisi pengguna">
+                <circle class="donut-track" cx="90" cy="90" r="68"/>
+                <circle class="donut-segment segment-purple" cx="90" cy="90" r="68" stroke-dasharray="171 427" stroke-dashoffset="0"/>
+                <circle class="donut-segment segment-blue" cx="90" cy="90" r="68" stroke-dasharray="128 427" stroke-dashoffset="-181"/>
+                <circle class="donut-segment segment-mint" cx="90" cy="90" r="68" stroke-dasharray="82 427" stroke-dashoffset="-319"/>
+              </svg>
+              <div class="donut-center"><strong>2.847</strong><span>total pengguna</span></div>
+            </div>
+            <div class="donut-legend">
+              <div><span class="legend-label"><i class="legend-dot legend-purple"></i>Organik</span><strong>40%</strong></div>
+              <div><span class="legend-label"><i class="legend-dot legend-blue"></i>Referensi</span><strong>30%</strong></div>
+              <div><span class="legend-label"><i class="legend-dot legend-mint"></i>Media sosial</span><strong>19%</strong></div>
+              <div><span class="legend-label"><i class="legend-dot legend-gray"></i>Lainnya</span><strong>11%</strong></div>
+            </div>
+            <p class="chart-sample-note donut-note">Data visual contoh</p>
+          </article>
+        </section>
 
-<script>
-  const form = document.getElementById('userForm');
-  const responseBox = document.getElementById('responseBox');
+        <section class="bottom-grid">
+          <article class="panel activity-panel" id="activity">
+            <div class="panel-heading activity-heading">
+              <div><h2>Aktivitas terbaru</h2><p>Pengguna yang baru bergabung di sini</p></div>
+              <span class="activity-badge"><span></span> LIVE</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>PENGGUNA</th><th>EMAIL</th><th>UMUR</th><th>STATUS</th></tr></thead>
+                <tbody id="activityRows">
+                  <tr class="empty-row"><td colspan="4"><div class="empty-state"><span class="empty-icon">✳</span><strong>Belum ada aktivitas</strong><span>Pengguna baru akan muncul di sini setelah mendaftar.</span></div></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
 
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-
-    const payload = {
-      name: document.getElementById('name').value,
-      email: document.getElementById('email').value,
-    };
-
-    const ageValue = document.getElementById('age').value;
-    if (ageValue !== '') {
-      payload.age = Number(ageValue); // Pastikan dikirim sebagai angka (number) sesuai skema Zod
-    }
-    const ageInput = document.getElementById('age');
-
-    ageInput.addEventListener('input', () => {
-  // Hapus karakter selain angka (cegah tanda minus '-' atau 'e')
-    ageInput.value = ageInput.value.replace(/[^0-9]/g, '');
-
-    if (ageInput.value !== '') {
-    let num = Number(ageInput.value);
-    if (num > 100) num = 100; 
-    ageInput.value = num; 
-  }
-});
-
-
-    try {
-      const res = await fetch('/api/users', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-
-      const data = await res.json();
-
-      responseBox.className = res.ok ? 'alert success' : 'alert error';
-      responseBox.textContent = `(${data.status.toUpperCase()})\n` +
-        (data.data ? `\nData: ${JSON.stringify(data.data)}` : '');
-    } catch (err) {
-      responseBox.className = 'alert error';
-      responseBox.textContent = 'Gagal terhubung ke server.';
-    }
-  });
-</script>
-
+          <article class="panel form-panel" id="add-user">
+            <div class="panel-heading form-heading"><div><h2>Tambah pengguna</h2><p>Kenalan baru? Tambahkan di sini.</p></div><span class="form-sparkle">✳</span></div>
+            <form id="userForm">
+              <label for="name">Nama lengkap</label>
+              <input id="name" name="name" type="text" placeholder="Contoh: Budi Santoso" autocomplete="name" required>
+              <label for="email">Alamat email</label>
+              <input id="email" name="email" type="email" placeholder="nama@email.com" autocomplete="email" required>
+              <label for="age">Umur <span class="optional">(opsional)</span></label>
+              <input id="age" name="age" type="number" min="17" max="100" placeholder="Contoh: 24" inputmode="numeric">
+              <button class="primary-button submit-button" id="submitButton" type="submit"><span>Simpan pengguna</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              <div id="responseBox" class="form-message" role="status" aria-live="polite"></div>
+            </form>
+          </article>
+        </section>
+        <footer class="footer"><span>iseng. <span class="footer-dot">✳</span> dibuat buat seru-seruan</span><span>Made with curiosity.</span></footer>
+      </div>
+    </main>
+  </div>
+  <div class="mobile-backdrop" id="mobileBackdrop"></div>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

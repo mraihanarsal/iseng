@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const path = require('path');
 const apiRoutes = require('./src/routes/api.routes');
 const AppError = require('./src/utils/AppError');
 const errorHandler = require('./src/middlewares/error.middleware');
@@ -8,11 +9,8 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use('/animejs', express.static(path.join(__dirname, 'node_modules', 'animejs', 'dist', 'modules')));
 app.use(express.static('public'));
-
-app.get('/', (req, res) => {
-  res.send('Halo! Server Node.js berhasil berjalan. Silakan akses /api untuk melihat API.');
-});
 
 app.use('/api', apiRoutes);
 
