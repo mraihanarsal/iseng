@@ -7,7 +7,7 @@ app.use(express.json());
 
 // Contoh route dasar
 app.get('/', (req, res) => {
-  res.send('Halo! Server Node.js berhasil berjalan.');
+  res.send('Halo! Server Node.js berhasil berjalan. please visit /api untuk melihat API.');
 });
 
 // Menjalankan server
